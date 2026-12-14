@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For two vertices and two protected edges, the three parallel edges give a required matching of size one. With all three protected the bound is zero.",
+      "clause": "source-claim",
+      "conclusion": "The bound is the stated ceiling, interpreted as no restriction beyond nonnegativity when the numerator is nonpositive.",
+      "definitions": "Distinct edge identities preserve parallel edges, and admissibility forbids bridges after deleting the matching.",
+      "dependencies": "Natural subtraction truncates only in the range where the original lower bound is nonpositive, so comparison with a natural size is equivalent.",
+      "hypotheses": "The starting graph is loopless, cubic, connected and bridgeless. Connectivity is included by choosing the empty deletion in mgEdgeConnected.",
+      "nonvacuity": "The two-vertex triple-edge multigraph meets the hypotheses and deleting its unprotected edge leaves two parallel edges.",
+      "quantifiers": "The assertion covers all orders and every nonempty protected edge set for which deleting those edges yields a simple graph.",
+      "scope_and_credit": "This is Lemma 4.7, including the condition that deleting the protected edges produces a simple graph.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cb959e2a26e4b0114d0a064f7e31b333fed2c206e7708d2c15434e45f750ca66",
+  "repository": "lean4human/L4H-20261214-061859-2BE1-CubicMultigraphRemovableMatchingWithProtectedEdges",
+  "reviewer_operation": "site-review-UNwLtoXdN5ttIpTt9UtuzG8vwLjmekVUm20LX7J5y0M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The assertion covers all orders and every nonempty protected edge set for which deleting those edges yields a simple graph. Distinct edge identities preserve parallel edges, and admissibility forbids bridges after deleting the matching. The starting graph is loopless, cubic, connected and bridgeless. Connectivity is included by choosing the empty deletion in mgEdgeConnected. The bound is the stated ceiling, interpreted as no restriction beyond nonnegativity when the numerator is nonpositive. For two vertices and two protected edges, the three parallel edges give a required matching of size one. With all three protected the bound is zero. The two-vertex triple-edge multigraph meets the hypotheses and deleting its unprotected edge leaves two parallel edges.",
+  "source_digest": "8f2eec62084ce446a6a93d79c85fa9f75372247015bfeffae06bd3677959c9ca",
+  "target_id": "proposition"
+}
