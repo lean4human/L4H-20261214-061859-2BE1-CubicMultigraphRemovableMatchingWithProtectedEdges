@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "connected bridgeless",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : CubicMultigraph n),\n    mgLoopless G → mgCubic G → mgEdgeConnected G 2 →\n    ∀ P : Finset (Fin G.edgeCount), P.Nonempty → mgSimple G P →\n      ∃ M : Finset (Fin G.edgeCount), mgAdmissible G P M ∧\n        (n + 6 - 2 * P.card) / 3 ≤ M.card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-1c40798a96124ad306eca46cff0c6e7804323ad7",
+  "reading": {
+    "en": {
+      "contribution": "This result supplies the precise graph-theoretic assertion stated in lemma 4.7.",
+      "credit": "Hojin Chu and Shinya Fujita, Removable matchings in cubic graphs, arXiv version one, December 2026.",
+      "motivation": "This result supplies the precise graph-theoretic assertion stated in lemma 4.7.",
+      "statement": "Let $G$ be a connected bridgeless loopless cubic multigraph of order $n$. A nonempty set $F$ of protected edges with $G-F$ simple admits an $F$-admissible matching of size at least $\\lceil(n+4-2|F|)/3\\rceil$.",
+      "title": "Removable matchings with protected edges in cubic multigraphs"
+    },
+    "zh": {
+      "contribution": "该条核对原文给出的图论结论及其量词。",
+      "credit": "Hojin Chu 与 Shinya Fujita，《三正则图中的可移除匹配》，二〇二六年十二月首版 arXiv 预印本。",
+      "motivation": "该条核对原文给出的图论结论及其量词。",
+      "statement": "设 $G$ 是 $n$ 阶连通无桥无自环三正则多重图，$F$ 是非空保护边集且删 $F$ 后为简单图。存在大小至少为 $\\lceil(n+4-2|F|)/3\\rceil$ 的 $F$ 合格匹配。",
+      "title": "三正则多重图中避开保护边的可移除匹配"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-061859-2BE1-CubicMultigraphRemovableMatchingWithProtectedEdges",
+  "review_scope": {
+    "boundary_cases": "Check the exact order threshold and integer rounding in the statement where applicable. A cubic graph with four vertices is the complete graph.",
+    "correspondence": {
+      "conclusion": "Let $G$ be a connected bridgeless loopless cubic multigraph of order $n$. A nonempty set $F$ of protected edges with $G-F$ simple admits an $F$-admissible matching of size at least $\\lceil(n+4-2|F|)/3\\rceil$.",
+      "correspondence": "This result supplies the precise graph-theoretic assertion stated in lemma 4.7.",
+      "definitions": "The selected target file gives the finite graph definitions.",
+      "hypotheses": "Graphs, connectivity and matchings have the scope stated in this result. The order is the number of vertices. The vertex and edge versions of connectivity use their respective deletion rules. The Lean model gives distinct identities to parallel edges.",
+      "reviewer": "site-review-UNwLtoXdN5ttIpTt9UtuzG8vwLjmekVUm20LX7J5y0M",
+      "scope": "Page 12, Lemma 4.7",
+      "source_statement": "connected bridgeless"
+    },
+    "dependencies": "Mathlib finite sets, graphs and walks. Multigraph targets label individual edges.",
+    "domains": "Finite vertex sets. Multigraph edge identities and weight domains are explicit where used.",
+    "nonvacuity": "Complete and bipartite cubic graphs supply simple finite controls. Larger-order universal claims quantify every graph above the threshold.",
+    "preparer": "site-publication-1c40798a96124ad306eca46cff0c6e7804323ad7",
+    "reviewer": "site-review-UNwLtoXdN5ttIpTt9UtuzG8vwLjmekVUm20LX7J5y0M",
+    "source_sha256": "8f2eec62084ce446a6a93d79c85fa9f75372247015bfeffae06bd3677959c9ca",
+    "target_digest": "810921bbae58bb8614d458e76ea7721153e8787f236381b52303e39303c33730"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hojin Chu",
+      "Shinya Fujita"
+    ],
+    "locator": "Page 12, Lemma 4.7",
+    "path": "README.md",
+    "prior_credit": "Hojin Chu and Shinya Fujita, Removable matchings in cubic graphs, arXiv version one, December 2026.",
+    "revision": "1c40798a96124ad306eca46cff0c6e7804323ad7",
+    "sha256": "8f2eec62084ce446a6a93d79c85fa9f75372247015bfeffae06bd3677959c9ca"
+  },
+  "source_digest": "8f2eec62084ce446a6a93d79c85fa9f75372247015bfeffae06bd3677959c9ca",
+  "sources": {
+    "README.md": {
+      "sha256": "8f2eec62084ce446a6a93d79c85fa9f75372247015bfeffae06bd3677959c9ca"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\n\nstructure CubicMultigraph (n : ℕ) where\n  edgeCount : ℕ\n  endpoints : Fin edgeCount → Sym2 (Fin n)\n\ndef mgLoopless {n : ℕ} (G : CubicMultigraph n) : Prop :=\n  ∀ e, ¬ (G.endpoints e).IsDiag\n\ndef mgDegree {n : ℕ} (G : CubicMultigraph n) (v : Fin n) : ℕ :=\n  (Finset.univ.filter (fun e => v ∈ G.endpoints e)).card\n\ndef mgCubic {n : ℕ} (G : CubicMultigraph n) : Prop :=\n  ∀ v, mgDegree G v = 3\n\ndef mgRetainedGraph {n : ℕ} (G : CubicMultigraph n)\n    (deleted : Finset (Fin G.edgeCount)) : SimpleGraph (Fin n) :=\n  SimpleGraph.fromEdgeSet (G.endpoints '' {e | e ∉ deleted})\n\ndef mgEdgeConnected {n : ℕ} (G : CubicMultigraph n) (k : ℕ) : Prop :=\n  ∀ deleted : Finset (Fin G.edgeCount), deleted.card < k →\n    (mgRetainedGraph G deleted).Connected\n\ndef mgSimple {n : ℕ} (G : CubicMultigraph n)\n    (deleted : Finset (Fin G.edgeCount)) : Prop :=\n  (∀ e ∉ deleted, ¬ (G.endpoints e).IsDiag) ∧\n    Set.InjOn G.endpoints {e | e ∉ deleted}\n\ndef mgMatching {n : ℕ} (G : CubicMultigraph n)\n    (M : Finset (Fin G.edgeCount)) : Prop :=\n  ∀ e ∈ M, ∀ f ∈ M, ∀ v : Fin n, v ∈ G.endpoints e → v ∈ G.endpoints f → e = f\n\ndef mgAdmissible {n : ℕ} (G : CubicMultigraph n)\n    (P M : Finset (Fin G.edgeCount)) : Prop :=\n  mgMatching G M ∧ Disjoint P M ∧ (mgRetainedGraph G M).Connected ∧\n    ∀ e ∉ M, (mgRetainedGraph G (insert e M)).Connected\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : CubicMultigraph n),\n    mgLoopless G → mgCubic G → mgEdgeConnected G 2 →\n    ∀ P : Finset (Fin G.edgeCount), P.Nonempty → mgSimple G P →\n      ∃ M : Finset (Fin G.edgeCount), mgAdmissible G P M ∧\n        (n + 6 - 2 * P.card) / 3 ≤ M.card\n",
+    "state": "preparing",
+    "target_digest": "810921bbae58bb8614d458e76ea7721153e8787f236381b52303e39303c33730"
+  },
+  "target_id": "proposition"
+}
